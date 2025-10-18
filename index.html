@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HY Dance Studios App Mockup</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* --- 🎨 Color & Style Guide --- */
+        :root {
+            --primary-color: #5B2C6F; /* Deep Purple */
+            --accent-color: #F5B041; /* Electric Gold */
+            --background-light: #F4F7F6;
+            --text-dark: #333333;
+            --text-light: #ffffff;
+            --card-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            --success-color: #28a745;
+        }
+
+        /* Base Styles and Typography */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--background-light);
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+        .app-container {
+            width: 100%;
+            max-width: 375px; /* Mobile Viewport */
+            background-color: var(--text-light);
+            border-radius: 25px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* --- Global Components --- */
+        .screen {
+            min-height: 667px; /* iPhone 8 height */
+            padding-bottom: 70px; /* Space for nav bar */
+            display: none;
+            flex-direction: column;
+            width: 100%;
+            box-sizing: border-box;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+        .screen.active {
+            display: flex;
+            opacity: 1;
+        }
+        
+        /* Buttons */
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #7d4493 100%);
+            color: var(--text-light);
+            border: none;
+            padding: 15px;
+            border-radius: 12px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(91, 44, 111, 0.4);
+        }
+        .btn-primary:hover {
+            opacity: 0.9;
+            box-shadow: 0 3px 10px rgba(91, 44, 111, 0.6);
+        }
+
+        /* Card Styles */
+        .card {
+            background-color: var(--text-light);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: var(--card-shadow);
+        }
+        .card-header {
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+        
+        /* Input Fields */
+        .input-group {
+            margin-bottom: 20px;
+        }
+        .input-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 0.9em;
+            color: var(--text-dark);
+        }
+        .input-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 1em;
+        }
+
+        /* --- 1. Splash & Onboarding (Initial View) --- */
+        #splash-screen {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 100%);
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--text-light);
+        }
+        .splash-logo {
+            font-size: 3em;
+            margin-bottom: 15px;
+            font-weight: 700;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+            animation: pulse 1.5s infinite alternate;
+        }
+        .splash-text {
+            font-size: 1.2em;
+            font-weight: 400;
+            opacity: 0.9;
+        }
+        @keyframes pulse {
+            from { transform: scale(1); }
+            to { transform: scale(1.05); }
+        }
+
+        /* --- 2. Login / Signup Screen --- */
+        #login-screen {
+            padding: 40px 30px;
+            justify-content: flex-start;
+        }
+        .login-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .login-header h2 {
+            font-size: 2.2em;
+            color: var(--primary-color);
+            margin: 0;
+            font-weight: 700;
+        }
+        .login-tabs {
+            display: flex;
+            margin-bottom: 30px;
+            background-color: #eee;
+            border-radius: 10px;
+            padding: 5px;
+        }
+        .login-tab-button {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            background-color: transparent;
+            color: var(--text-dark);
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .login-tab-button.active {
+            background-color: var(--text-light);
+            box-shadow: var(--card-shadow);
+        }
+        #admin-login-fields {
+            display: none;
+        }
+
+        /* --- 3. Student Dashboard --- */
+        #student-dashboard {
+            padding: 0 0 70px 0;
+            background-color: var(--background-light);
+            overflow-y: auto;
+        }
+        .dashboard-content {
+            padding: 0 20px;
+        }
+        .dashboard-header {
+            background-color: var(--primary-color);
+            padding: 20px;
+            border-radius: 0 0 25px 25px;
+            color: var(--text-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .dashboard-header h3 {
+            margin: 0;
+            font-weight: 600;
+        }
+        .profile-icon {
+            font-size: 1.5em;
+            cursor: pointer;
+            color: var(--accent-color);
+        }
+        .todays-class-card {
+            background: linear-gradient(45deg, var(--accent-color), #ffcc66);
+            color: var(--text-dark);
+            padding: 20px;
+        }
+        .todays-class-card p {
+            margin: 5px 0 0 0;
+            font-size: 0.9em;
+        }
+        .attendance-summary-card {
+            display: flex;
+            align-items: center;
+        }
+        .progress-bar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: radial-gradient(closest-side, white 79%, transparent 80% 100%),
+                        conic-gradient(var(--primary-color) 85%, var(--background-light) 0);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.4em;
+            color: var(--primary-color);
+            margin-right: 20px;
+        }
+        .attendance-info {
+            line-height: 1.4;
+        }
+        .qr-scan-card {
+            text-align: center;
+        }
+        .qr-scan-button {
+            width: 100%;
+            height: 100px;
+            font-size: 1.3em;
+            margin-bottom: 10px;
+        }
+        
+        /* --- 4. QR Code Screen --- */
+        #qr-code-screen {
+            padding: 30px 20px;
+            align-items: center;
+            text-align: center;
+        }
+        .qr-header {
+            color: var(--primary-color);
+            font-weight: 600;
+            margin-bottom: 30px;
+        }
+        .qr-code-display {
+            width: 250px;
+            height: 250px;
+            background-color: var(--text-light);
+            border: 5px solid var(--primary-color);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px auto;
+            animation: qrPulse 2s infinite;
+        }
+        .qr-code-display img {
+            width: 80%;
+        }
+        @keyframes qrPulse {
+            0% { box-shadow: 0 0 0 0 rgba(91, 44, 111, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(91, 44, 111, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(91, 44, 111, 0); }
+        }
+        .qr-refresh-text {
+            color: var(--accent-color);
+            font-size: 0.9em;
+            margin-top: 10px;
+        }
+        .qr-next-class {
+            margin-top: 30px;
+            padding: 15px;
+            background-color: #fce7c7;
+            border-radius: 10px;
+            font-size: 0.95em;
+            color: var(--text-dark);
+            font-weight: 600;
+        }
+
+
+        /* --- Bottom Navigation --- */
+        .nav-bar {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0;
+            background-color: var(--text-light);
+            border-top: 1px solid #eee;
+            box-shadow: 0 -5px 15px rgba(0, 0, 0, 0.05);
+            border-radius: 25px 25px 0 0;
+        }
+        .nav-item {
+            text-align: center;
+            color: #ccc;
+            font-size: 0.7em;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        .nav-item.active {
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+        .nav-item i {
+            font-style: normal;
+            font-size: 1.5em;
+            display: block;
+            margin-bottom: 2px;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+
+        <div id="splash-screen" class="screen active">
+            <div class="splash-logo">
+                💃 HY Dance Studios 🎶
+            </div>
+            <div class="splash-text">
+                Welcome to HY Dance Studios – Dance. Discipline. Joy.
+            </div>
+            <button class="btn-primary" style="position: absolute; bottom: 80px; width: 80%;" onclick="showScreen('login-screen')">Get Started</button>
+        </div>
+
+        <div id="login-screen" class="screen">
+            <div class="login-header">
+                <h2>HY Dance</h2>
+                <p>Sign in to your dashboard</p>
+            </div>
+            
+            <div class="login-tabs">
+                <button class="login-tab-button active" id="student-tab" onclick="toggleLogin(this, 'student')">Student Login</button>
+                <button class="login-tab-button" id="admin-tab" onclick="toggleLogin(this, 'admin')">Admin/Teacher Login</button>
+            </div>
+            
+            <form id="student-login-fields" onsubmit="event.preventDefault(); loginAsStudent();">
+                <div class="input-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="text" id="phone" placeholder="Enter 10-digit number" required>
+                </div>
+                <div class="input-group">
+                    <label for="otp">OTP (Simulated)</label>
+                    <input type="text" id="otp" placeholder="Enter 4-digit OTP" required>
+                </div>
+                <a href="#" style="color: var(--primary-color); font-size: 0.9em; display: block; text-align: right; margin-bottom: 30px;">Forgot ID?</a>
+                <button type="submit" class="btn-primary">Verify & Login</button>
+            </form>
+
+            <form id="admin-login-fields" onsubmit="event.preventDefault(); alert('Admin Login Attempted');" style="display: none;">
+                <div class="input-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" placeholder="admin@hydance.com" required>
+                </div>
+                <div class="input-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="••••••••" required>
+                </div>
+                <div class="input-group" style="display: flex; align-items: center;">
+                    <input type="checkbox" id="teacher-toggle" style="width: auto; margin-right: 10px;">
+                    <label for="teacher-toggle" style="margin: 0;">Login as Teacher</label>
+                </div>
+                <button type="submit" class="btn-primary">Login</button>
+            </form>
+        </div>
+
+        <div id="student-dashboard" class="screen">
+            <div class="dashboard-header">
+                <div>
+                    <h3>Hi Vamsi 👋</h3>
+                    <p style="font-size: 0.9em; opacity: 0.8; margin: 0;">Ready to dance today?</p>
+                </div>
+                <i class="profile-icon">⚙️</i>
+            </div>
+
+            <div class="dashboard-content">
+                <div class="card todays-class-card">
+                    <div class="card-header" style="color: var(--text-dark);">TODAY'S CLASS</div>
+                    <h4 style="margin: 0; font-weight: 700; color: var(--primary-color);">Hip-Hop Intermediate</h4>
+                    <p>Instructor: Karthik | 6:00 PM – 7:00 PM</p>
+                    <p>Location: Gachibowli Studio, Hall A</p>
+                </div>
+
+                <div class="card qr-scan-card">
+                    <button class="btn-primary qr-scan-button" onclick="showScreen('qr-code-screen'); setActiveNav('nav-pass');">
+                        <i style="font-style: normal;">🎫</i> SCAN QR TO CHECK-IN
+                    </button>
+                </div>
+                
+                <div class="card attendance-summary-card">
+                    <div class="progress-bar">85%</div>
+                    <div class="attendance-info">
+                        <div class="card-header" style="margin-bottom: 5px;">ATTENDANCE SUMMARY</div>
+                        <p style="margin: 0; color: var(--text-dark);">You've attended 17 of 20 classes this month.</p>
+                        <a href="#" style="color: var(--accent-color); font-size: 0.9em; font-weight: 600;">View History</a>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">ANNOUNCEMENTS</div>
+                    <div style="max-height: 100px; overflow-y: auto;">
+                        <p style="font-size: 0.9em; margin: 5px 0;"><span style="color: var(--accent-color); margin-right: 5px;">•</span> **FEE REMINDER:** November fee due on 10th. Tap 'Fees' below to pay.</p>
+                        <p style="font-size: 0.9em; margin: 5px 0;"><span style="color: var(--accent-color); margin-right: 5px;">•</span> **NEW EVENT:** "Battle of Beats" workshop on Nov 20th. RSVP now on the Events tab!</p>
+                        <p style="font-size: 0.9em; margin: 5px 0;"><span style="color: var(--accent-color); margin-right: 5px;">•</span> Studio closed for Diwali on Oct 31st.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="qr-code-screen" class="screen">
+            <h2 class="qr-header">Your Attendance Pass</h2>
+            <p style="margin-top: -20px; color: var(--text-dark);">Present this to your instructor for check-in.</p>
+
+            <div class="qr-code-display">
+                <img id="qr-image" src="https://via.placeholder.com/200x200?text=HYDC-VAMSI-321" alt="Student QR Code">
+            </div>
+
+            <button class="btn-primary" style="width: 80%;" onclick="refreshQR()">Tap to Refresh QR</button>
+            <p class="qr-refresh-text">Code regenerates every 30 seconds for security.</p>
+
+            <div class="qr-next-class">
+                Your Next Class: **Hip-Hop Intermediate, 6:00–7:00 PM**
+            </div>
+        </div>
+
+        <div class="nav-bar" id="student-nav-bar" style="display: none;">
+            <div class="nav-item active" id="nav-home" onclick="showScreen('student-dashboard'); setActiveNav('nav-home')">
+                <i>🏠</i> Home
+            </div>
+            <div class="nav-item" id="nav-pass" onclick="showScreen('qr-code-screen'); setActiveNav('nav-pass')">
+                <i>🎫</i> Pass
+            </div>
+            <div class="nav-item" id="nav-classes">
+                <i>🗓️</i> Classes
+            </div>
+            <div class="nav-item" id="nav-fees">
+                <i>💸</i> Fees
+            </div>
+            <div class="nav-item" id="nav-events">
+                <i>🎭</i> Events
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- Core Screen Management ---
+        function showScreen(screenId) {
+            const screens = document.querySelectorAll('.screen');
+            screens.forEach(screen => {
+                screen.classList.remove('active');
+            });
+            document.getElementById(screenId).classList.add('active');
+            
+            // Show/Hide Nav Bar based on screen
+            const navBar = document.getElementById('student-nav-bar');
+            if (screenId === 'student-dashboard' || screenId === 'qr-code-screen') {
+                navBar.style.display = 'flex';
+            } else {
+                navBar.style.display = 'none';
+            }
+        }
+
+        // --- Login Simulation & Transitions ---
+        setTimeout(() => {
+            showScreen('login-screen');
+        }, 3000); // Wait 3 seconds to show Splash Screen animation
+
+        function toggleLogin(button, type) {
+            document.querySelectorAll('.login-tab-button').forEach(btn => btn.classList.remove('active'));
+            button.classList.add('active');
+
+            if (type === 'student') {
+                document.getElementById('student-login-fields').style.display = 'block';
+                document.getElementById('admin-login-fields').style.display = 'none';
+            } else {
+                document.getElementById('student-login-fields').style.display = 'none';
+                document.getElementById('admin-login-fields').style.display = 'block';
+            }
+        }
+
+        function loginAsStudent() {
+            // Simple validation simulation
+            const phone = document.getElementById('phone').value;
+            const otp = document.getElementById('otp').value;
+
+            if (phone.length >= 10 && otp.length === 4) {
+                showScreen('student-dashboard');
+                setActiveNav('nav-home');
+            } else {
+                alert('Please enter a valid Phone Number and OTP to continue.');
+            }
+        }
+
+        // --- Navigation and State Management ---
+        function setActiveNav(navId) {
+            document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+            document.getElementById(navId).classList.add('active');
+        }
+        
+        // --- QR Code Interactivity ---
+        let qrInterval;
+        
+        function refreshQR() {
+            const qrImage = document.getElementById('qr-image');
+            const uniqueId = `HYDC-VAMSI-${Math.floor(Math.random() * 900) + 100}`;
+            
+            // Simulated QR refresh (changing the image source)
+            qrImage.src = `https://via.placeholder.com/200x200?text=${uniqueId}`;
+            
+            // Add a pulse animation for feedback
+            const qrDisplay = document.querySelector('.qr-code-display');
+            qrDisplay.style.animation = 'none';
+            void qrDisplay.offsetWidth; // Trigger reflow
+            qrDisplay.style.animation = 'qrPulse 2s infinite';
+            
+            console.log(`QR Refreshed: ${uniqueId}`);
+        }
+
+        // Auto-refresh logic (as requested: regenerates every 30s)
+        document.getElementById('qr-code-screen').addEventListener('transitionend', function() {
+            if (this.classList.contains('active')) {
+                refreshQR();
+                qrInterval = setInterval(refreshQR, 30000); // 30 seconds
+            } else {
+                clearInterval(qrInterval);
+            }
+        });
+        
+    </script>
+</body>
+</html>
